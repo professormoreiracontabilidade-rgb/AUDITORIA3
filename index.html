@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Professor Moreira - Questão 03 - Asseguração Limitada</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+  body{background:linear-gradient(135deg,#061a40,#0b5ed7,#13c2c2);min-height:100vh;color:#111;padding:14px}
+  .app{max-width:480px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.35)}
+  .topo{background:linear-gradient(135deg,#001f54,#003f88);color:#fff;text-align:center;padding:18px 12px;border-bottom:6px solid #ffd60a}
+  .topo h1{font-size:22px;letter-spacing:.5px;margin-bottom:6px}
+  .topo p{font-size:14px;font-weight:bold;color:#ffd60a}
+  .bloqueio{padding:24px 18px;background:linear-gradient(180deg,#fff7d6,#ffffff)}
+  .badge{display:inline-block;background:#ff0033;color:#fff;font-weight:900;padding:8px 14px;border-radius:999px;font-size:13px;margin-bottom:14px;box-shadow:0 4px 8px rgba(0,0,0,.18)}
+  .titulo-lock{font-size:25px;color:#002855;margin:8px 0 10px;text-align:center;font-weight:900}
+  .assunto{background:#e8f1ff;border-left:7px solid #0057b8;padding:12px;border-radius:14px;margin:12px 0 18px;font-weight:800;color:#003566;text-align:center;line-height:1.35}
+  label{font-weight:800;color:#002855;font-size:14px;margin-top:10px;display:block}
+  input{width:100%;padding:14px;border:2px solid #b5c7e6;border-radius:14px;margin-top:6px;font-size:16px;outline:none}
+  input:focus{border-color:#0057b8;box-shadow:0 0 0 3px rgba(0,87,184,.15)}
+  button{border:none;border-radius:16px;padding:14px 16px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,.18)}
+  .btn-principal{width:100%;background:linear-gradient(135deg,#00b050,#07883f);color:#fff;margin-top:18px}
+  .erro{display:none;margin-top:12px;background:#ffe1e1;color:#9b0000;padding:10px;border-radius:12px;font-weight:800;text-align:center}
+  .conteudo{display:none;background:#f5f8ff;padding:14px}
+  .card{background:#fff;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(0,0,0,.13);border:1px solid #e4ebf7}
+  .card h2{font-size:20px;color:#002855;margin-bottom:10px;border-bottom:3px solid #ffd60a;padding-bottom:7px}
+  .questao-num{background:#002855;color:#fff;padding:7px 12px;border-radius:999px;font-weight:900;display:inline-block;margin-bottom:10px}
+  .texto{font-size:16px;line-height:1.55;color:#111;text-align:left}
+  .alternativas{margin-top:12px;line-height:1.7;font-size:16px;font-weight:700}
+  .afirmativa{background:#eef6ff;border-left:6px solid #0b5ed7;padding:11px;border-radius:12px;margin:10px 0;font-size:16px;line-height:1.45}
+  .verdadeiro{background:#e6ffef;border-left:7px solid #00a651;padding:12px;border-radius:14px;margin:12px 0}
+  .falso{background:#ffecec;border-left:7px solid #d00000;padding:12px;border-radius:14px;margin:12px 0}
+  .gabarito{background:linear-gradient(135deg,#ffd60a,#ffb703);border:3px solid #002855;text-align:center;font-size:22px;font-weight:900;color:#002855;padding:18px;border-radius:20px;margin:14px 0}
+  .macete{background:#111827;color:#fff;padding:16px;border-radius:18px;margin-top:12px;line-height:1.55}
+  .macete strong{color:#ffd60a}
+  .nav{display:flex;gap:10px;position:sticky;bottom:8px;background:rgba(245,248,255,.96);padding:8px;border-radius:18px;backdrop-filter:blur(6px)}
+  .nav button{flex:1;background:#002855;color:#fff;font-size:14px;padding:12px 8px}
+  .nav .reiniciar{background:#d00000}
+  .pagina{display:none}
+  .pagina.ativa{display:block}
+  .rodape{text-align:center;color:#fff;background:#002855;padding:14px;font-size:13px;font-weight:bold;line-height:1.4}
+  ul{padding-left:20px;margin-top:8px}
+  li{margin:7px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo">
+    <h1>CURSO DE CONTABILIDADE</h1>
+    <p>PROFESSOR MOREIRA</p>
+  </div>
+
+  <section id="bloqueio" class="bloqueio">
+    <div style="text-align:center"><span class="badge">TREINAMENTO PESADO</span></div>
+    <div class="titulo-lock">Questão 03</div>
+    <div class="assunto">ASSUNTO:<br>NBC TA Estrutura Conceitual<br>Trabalho de Asseguração Limitada</div>
+    <p class="texto" style="text-align:center;font-weight:700;color:#333">Preencha seus dados para liberar o treinamento.</p>
+    <label for="nome">Nome do aluno</label>
+    <input id="nome" type="text" placeholder="Digite seu nome" />
+    <label for="whatsapp">WhatsApp</label>
+    <input id="whatsapp" type="tel" placeholder="Digite seu WhatsApp" />
+    <button class="btn-principal" onclick="liberar()">LIBERAR TREINAMENTO</button>
+    <div id="erro" class="erro">Preencha nome e WhatsApp para continuar.</div>
+  </section>
+
+  <main id="conteudo" class="conteudo">
+    <section class="pagina ativa">
+      <div class="card">
+        <span class="questao-num">QUESTÃO 03</span>
+        <h2>Enunciado</h2>
+        <p class="texto">A NBC TA Estrutura Conceitual define os princípios fundamentais para auditorias de demonstrações contábeis no Brasil. Ela estabelece as responsabilidades dos auditores em garantir a qualidade e a confiabilidade das informações financeiras, abordando temas como independência, objetividade, ceticismo profissional, competência técnica e ética e também define os objetivos e os elementos essenciais dos serviços de auditoria, destacando a importância de uma abordagem sistemática e disciplinada na emissão de opiniões sobre as demonstrações contábeis.</p>
+        <br>
+        <p class="texto">Com base na NBC TA Estrutura Conceitual, no que se refere ao trabalho de asseguração limitada, avalie as afirmativas a seguir e assinale (V) para a afirmativa verdadeira e (F) para a falsa.</p>
+        <div class="afirmativa">( ) O auditor independente reduz o risco do trabalho para um nível que é aceitável nas circunstâncias do trabalho, mas que ainda é maior do que para um trabalho de asseguração razoável.</div>
+        <div class="afirmativa">( ) A conclusão deve transmitir se, com base nos procedimentos realizados e evidências obtidas, algum assunto chegou ao seu conhecimento de forma a levá-lo a acreditar que a informação do objeto está relevantemente distorcida.</div>
+        <div class="afirmativa">( ) É aquele no qual os procedimentos de auditoria planejados sofreram alguma limitação durante a execução do trabalho, fazendo com que se tornem insuficientes para fornecer asseguração razoável.</div>
+        <div class="alternativas">
+          (A) V – V – V.<br>
+          (B) V – V – F.<br>
+          (C) F – F – V.<br>
+          (D) F – V – F.<br>
+          (E) F – V – V.
+        </div>
+      </div>
+    </section>
+
+    <section class="pagina">
+      <div class="card">
+        <h2>Conceito-chave</h2>
+        <p class="texto">Na asseguração limitada, o auditor executa procedimentos menos extensos do que em um trabalho de asseguração razoável.</p>
+        <ul class="texto">
+          <li><strong>Asseguração razoável:</strong> nível mais alto de segurança.</li>
+          <li><strong>Asseguração limitada:</strong> nível menor de segurança.</li>
+        </ul>
+        <div class="macete"><strong>Macete:</strong><br>LIMITADA = menos procedimentos + risco maior + conclusão negativa.</div>
+      </div>
+    </section>
+
+    <section class="pagina">
+      <div class="card">
+        <h2>Análise da 1ª afirmativa</h2>
+        <div class="verdadeiro">
+          <p class="texto"><strong>Verdadeira.</strong></p>
+          <p class="texto">Na asseguração limitada, o auditor reduz o risco para um nível aceitável, mas esse risco continua maior do que em um trabalho de asseguração razoável.</p>
+        </div>
+        <p class="texto"><strong>Resumo:</strong> asseguração limitada dá menos segurança que a asseguração razoável.</p>
+      </div>
+    </section>
+
+    <section class="pagina">
+      <div class="card">
+        <h2>Análise da 2ª afirmativa</h2>
+        <div class="verdadeiro">
+          <p class="texto"><strong>Verdadeira.</strong></p>
+          <p class="texto">A conclusão da asseguração limitada normalmente é apresentada de forma negativa: nada chegou ao conhecimento do auditor que o leve a acreditar que a informação esteja relevantemente distorcida.</p>
+        </div>
+        <div class="macete"><strong>Frase típica:</strong><br>“Nada chegou ao nosso conhecimento...”</div>
+      </div>
+    </section>
+
+    <section class="pagina">
+      <div class="card">
+        <h2>Análise da 3ª afirmativa</h2>
+        <div class="falso">
+          <p class="texto"><strong>Falsa.</strong></p>
+          <p class="texto">A asseguração limitada não nasce de uma limitação ocorrida durante a auditoria. Ela é um tipo de trabalho planejado desde o início com menor extensão de procedimentos.</p>
+        </div>
+        <p class="texto">Se houver limitação inesperada em uma auditoria, isso pode gerar opinião modificada ou abstenção, mas não transforma o trabalho em asseguração limitada.</p>
+      </div>
+    </section>
+
+    <section class="pagina">
+      <div class="card">
+        <h2>Gabarito</h2>
+        <div class="gabarito">B) V – V – F</div>
+        <p class="texto"><strong>Sequência correta:</strong></p>
+        <ul class="texto">
+          <li>1ª afirmativa: Verdadeira.</li>
+          <li>2ª afirmativa: Verdadeira.</li>
+          <li>3ª afirmativa: Falsa.</li>
+        </ul>
+        <div class="macete"><strong>Professor Moreira:</strong><br>LIMITADA → “Nada chegou ao nosso conhecimento...”<br>RAZOÁVEL → “Em nossa opinião...”</div>
+      </div>
+    </section>
+
+    <div class="nav">
+      <button onclick="voltar()">VOLTAR</button>
+      <button onclick="avancar()">AVANÇAR</button>
+      <button class="reiniciar" onclick="reiniciar()">REINICIAR</button>
+    </div>
+  </main>
+
+  <div class="rodape">CURSO DE CONTABILIDADE PROFESSOR MOREIRA<br>WhatsApp: 61 98532-3574</div>
+</div>
+
+<script>
+let paginaAtual = 0;
+const paginas = document.querySelectorAll('.pagina');
+function mostrarPagina(i){
+  paginas.forEach(p=>p.classList.remove('ativa'));
+  paginas[i].classList.add('ativa');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function avancar(){
+  if(paginaAtual < paginas.length - 1){paginaAtual++;mostrarPagina(paginaAtual)}
+}
+function voltar(){
+  if(paginaAtual > 0){paginaAtual--;mostrarPagina(paginaAtual)}
+}
+function reiniciar(){paginaAtual=0;mostrarPagina(paginaAtual)}
+function liberar(){
+  const nome = document.getElementById('nome').value.trim();
+  const whatsapp = document.getElementById('whatsapp').value.trim();
+  if(!nome || !whatsapp){document.getElementById('erro').style.display='block';return;}
+  document.getElementById('bloqueio').style.display='none';
+  document.getElementById('conteudo').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
